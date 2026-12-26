@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gerador de imagens de teste</title>
+<link rel="stylesheet" href="../estilo.css">
+</head>
+<body>
+<main class="pagina">
+  <h1>Imagens de teste</h1>
+  <p class="apoio">Notas da lista NOTAS_ARQUIVO, desenhadas agora com datas recentes. Baixe e arraste para a tela de envio.</p>
+  <div id="notas" class="galeria"></div>
+</main>
+<footer class="rodape">Demonstração com dados fictícios. Nenhum documento real é armazenado.</footer>
+<script src="../extrator.js"></script>
+<script src="notas.js"></script>
+<script src="desenho-nota.js"></script>
+<script>
+  // Cada nota vira um PNG para baixar. O PDF de teste também sai daqui, como imagem.
+  for (const nota of window.NOTAS_ARQUIVO) {
+    const canvas = DesenhoNota.desenharNota(nota);
+    const nome = nota.arquivo.replace(/\.pdf$/, '.png');
+    canvas.setAttribute('role', 'img');
+    canvas.setAttribute('aria-label', 'Nota ' + nota.numero + ', ' + nota.fornecedor);
+    const figura = document.createElement('figure');
+    const legenda = document.createElement('figcaption');
+    const baixar = document.createElement('a');
+    baixar.className = 'botao';
+    baixar.textContent = 'Baixar ' + nome;
+    baixar.download = nome;
+    baixar.href = canvas.toDataURL('image/png');
+    legenda.append(nota.observacao + '.', baixar);
+    figura.append(canvas, legenda);
+    document.getElementById('notas').append(figura);
+  }
+</script>
+</body>
+</html>
